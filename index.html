@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123b31">
+<meta name="description" content="Conta Braulio: tocca la bottiglia per ogni porzione o shot, sfida gli amici e scala la classifica.">
+<title>Conta Braulio</title>
+<style>
+  :root { --cream:#f5eddc; --ink:#1c2a25; --green:#123b31; --green-2:#0c2c24; --amber:#e39a45; --red:#a5322b; --muted:#6d675b; --line:rgba(18,59,49,.13); }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    min-height:100vh; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background:
+      radial-gradient(1000px 520px at 85% -10%, rgba(227,154,69,.28), transparent 65%),
+      radial-gradient(800px 500px at -10% 100%, rgba(18,59,49,.16), transparent 60%),
+      var(--cream);
+    padding: 22px 16px 36px; display:flex; flex-direction:column; align-items:center;
+  }
+  .wrap { width:100%; max-width: 460px; }
+  .brand { display:flex; align-items:center; gap:10px; margin: 2px 4px 16px; font-weight: 800; letter-spacing:.01em; }
+  .brand-mark { width:36px; height:36px; border-radius: 12px; background: var(--green); display:grid; place-items:center; box-shadow: 0 6px 16px rgba(18,59,49,.25); flex:none; }
+  .brand small { display:block; font-weight: 700; color: var(--muted); font-size: 10.5px; letter-spacing:.13em; text-transform: uppercase; margin-top:1px; }
+  .card {
+    position:relative; overflow:hidden; background: linear-gradient(155deg, #18483c 0%, var(--green) 45%, var(--green-2) 100%);
+    color: var(--cream); border-radius: 30px; padding: 26px 22px 24px; box-shadow: 0 24px 60px rgba(12,44,36,.28);
+  }
+  .card::before { content:""; position:absolute; width: 250px; height: 250px; border-radius:50%; background: radial-gradient(circle, rgba(227,154,69,.36), transparent 65%); top:-80px; right:-70px; }
+  .card::after { content:""; position:absolute; inset: 0; background-image: radial-gradient(rgba(245,237,220,.12) 1px, transparent 1.2px); background-size: 15px 15px; opacity:.35; pointer-events:none; }
+  .card > * { position: relative; z-index: 1; }
+  .hidden { display:none !important; }
+  .eyebrow { margin:0 0 8px; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 800; color: var(--amber); }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 800; font-size: clamp(33px, 9vw, 44px); line-height: 1.02; margin: 0 0 12px; letter-spacing: -.02em; }
+  h1 em { font-style: italic; color: var(--amber); }
+  .lead { margin: 0 0 18px; color: rgba(245,237,220,.84); line-height: 1.5; font-size: 15px; }
+  .bottle-row { display:flex; justify-content:center; margin: 0 0 8px; }
+  .bottle-row svg { height: 158px; width:auto; filter: drop-shadow(0 16px 16px rgba(0,0,0,.28)); }
+  .code-box { background: rgba(245,237,220,.1); border: 1px dashed rgba(245,237,220,.45); border-radius: 18px; padding: 12px 16px; margin: 0 0 16px; display:flex; flex-direction:column; gap:2px; }
+  .code-box span { font-size: 11px; letter-spacing:.14em; text-transform:uppercase; color: rgba(245,237,220,.72); font-weight:700; }
+  .code-box strong { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 31px; letter-spacing: .14em; color: #ffe1b8; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:8px; min-height: 52px; border-radius: 16px; font-weight: 800; font-size: 15px; text-decoration:none; transition: transform .15s ease, filter .15s ease; width:100%; }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--amber); color: #2a1a09; box-shadow: 0 10px 24px rgba(227,154,69,.3); }
+  .btn-ghost { margin-top: 10px; border: 1.5px solid rgba(245,237,220,.35); color: var(--cream); background: transparent; }
+  .steps { margin: 20px 0 0; padding: 0 0 0 20px; color: rgba(245,237,220,.82); font-size: 13.5px; line-height: 1.55; display:grid; gap: 7px; }
+  .steps b { color: var(--cream); }
+  .features { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 18px; }
+  .feature { background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: 13px 11px; box-shadow: 0 8px 24px rgba(28,42,37,.06); }
+  .feature .ico { width: 34px; height: 34px; border-radius: 11px; background: var(--green); display:grid; place-items:center; margin-bottom: 9px; color: var(--cream); font-size: 16px; }
+  .feature b { display:block; font-size: 12.5px; margin-bottom: 3px; }
+  .feature span { color: var(--muted); font-size: 11.5px; line-height: 1.35; display:block; }
+  .foot { text-align:center; color: var(--muted); font-size: 12px; margin-top: 18px; line-height:1.5; }
+  .copy-row { display:flex; gap:8px; margin-top:10px; }
+  .copy-btn { min-height: 40px; border-radius: 12px; border: 1px solid rgba(245,237,220,.3); background: rgba(245,237,220,.08); color: var(--cream); font: inherit; font-weight: 700; font-size: 13px; padding: 0 14px; cursor:pointer; flex:1; }
+  .copy-btn:active { transform: scale(.98); }
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); background: #1b2924; color: #f5eddc; padding: 11px 18px; border-radius: 999px; font-weight: 700; font-size: 13px; opacity: 0; pointer-events:none; transition: all .25s ease; z-index: 10; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 360px) { .features { grid-template-columns: 1fr; } .feature { display:flex; align-items:center; gap:10px; } .feature .ico { margin-bottom:0; flex:none; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="26" viewBox="0 0 200 420" fill="none"><path d="M80 24Q80 12 92 12H108Q120 12 120 24V78Q120 94 136 106Q164 128 164 164V372Q164 404 132 404H68Q36 404 36 372V164Q36 128 64 106Q80 94 80 78Z" fill="#f5eddc"/><ellipse cx="100" cy="264" rx="43" ry="50" fill="#e39a45"/><text x="100" y="270" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#7a1f1c">B</text></svg>
+      </span>
+      <span>Conta Braulio<small>Contatore tra amici</small></span>
+    </div>
+
+    <main class="card">
+      <div class="bottle-row" aria-hidden="true">
+        <svg viewBox="0 0 200 420" fill="none">
+          <defs>
+            <linearGradient id="g" x1="50" y1="100" x2="160" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#a04e17"/><stop offset=".55" stop-color="#5a270d"/><stop offset="1" stop-color="#2b130a"/></linearGradient>
+          </defs>
+          <path d="M80 24Q80 12 92 12H108Q120 12 120 24V78Q120 94 136 106Q164 128 164 164V372Q164 404 132 404H68Q36 404 36 372V164Q36 128 64 106Q80 94 80 78Z" fill="url(#g)" stroke="#1d100a" stroke-width="4"/>
+          <rect x="77" y="10" width="46" height="74" rx="8" fill="#1b1917"/><rect x="77" y="73" width="46" height="7" fill="#d7974a"/>
+          <path d="M52 120Q55 142 52 168" stroke="rgba(255,224,170,.42)" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="100" cy="264" rx="46" ry="56" fill="#f5e8cc" stroke="#a5322b" stroke-width="5"/>
+          <text x="100" y="255" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="23" fill="#7a1f1c">BRAULIO</text>
+          <text x="100" y="274" text-anchor="middle" font-family="Georgia,serif" font-size="10" letter-spacing="3" fill="#7a1f1c">AMARO</text>
+          <rect x="78" y="284" width="44" height="2" fill="#c98d3d"/>
+        </svg>
+      </div>
+
+      <section id="inviteSection" class="hidden">
+        <p class="eyebrow">Invito di un amico</p>
+        <h1>Ti sfida a <em>Conta Braulio</em></h1>
+        <p class="lead">Aggiungilo alla tua classifica e scopri chi beve più Braulio nel <span id="year">2026</span>.</p>
+        <div class="code-box">
+          <span>Codice amico</span>
+          <strong id="inviteCode">------</strong>
+        </div>
+        <a class="btn btn-primary" id="openInApp" href="#">Apri nell'app e aggiungi</a>
+        <a class="btn btn-ghost" id="downloadApkInvite" href="#">Scarica l'APK Android</a>
+        <ol class="steps">
+          <li><b>Scarica</b> l'APK e installalo (consenti l'installazione da questa fonte).</li>
+          <li><b>Apri</b> Conta Braulio e scegli il tuo nome.</li>
+          <li><b>Tocca di nuovo</b> questo link: l'app si apre e aggiunge l'amico. In alternativa inserisci il codice <b id="inviteCodeStep">------</b> nella scheda Classifica.</li>
+        </ol>
+      </section>
+
+      <section id="genericSection">
+        <p class="eyebrow">Contatore &amp; classifica</p>
+        <h1>Quanto <em>Braulio</em> hai bevuto quest'anno?</h1>
+        <p class="lead">Tocca la bottiglia a ogni porzione o shot, sfida gli amici con un codice e guarda la classifica aggiornarsi.</p>
+        <a class="btn btn-primary" id="downloadApk" href="#">Scarica l'APK Android</a>
+        <ol class="steps">
+          <li><b>Porzione</b> vale 1 punto, <b>shot</b> vale ½ punto.</li>
+          <li><b>Invita</b> gli amici con il tuo codice di 6 caratteri.</li>
+          <li><b>Segui</b> i loro contatori nella classifica, sempre aggiornata.</li>
+        </ol>
+      </section>
+    </main>
+
+    <div class="features" id="features">
+      <div class="feature"><div class="ico" aria-hidden="true">🍸</div><b>Un tocco</b><span>Porzione o shot, il conto sale subito.</span></div>
+      <div class="feature"><div class="ico" aria-hidden="true">👥</div><b>Amici</b><span>Codice a 6 caratteri o invito diretto.</span></div>
+      <div class="feature"><div class="ico" aria-hidden="true">🏆</div><b>Classifica</b><span>Contatori sempre aggiornati.</span></div>
+    </div>
+
+    <p class="foot">Bevi con moderazione · Solo per persone maggiorenni (18+)<br>Conta Braulio non è un'app ufficiale del marchio Braulio.</p>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var APK_URL = "https://xmpuipuayttcgliseqbd.supabase.co/storage/v1/object/public/conta-braulio/conta-braulio.apk";
+  var year = String(new Date().getFullYear());
+  document.getElementById("year").textContent = year;
+  document.getElementById("downloadApk").href = APK_URL;
+  document.getElementById("downloadApkInvite").href = APK_URL;
+
+  var raw = location.hash ? location.hash.slice(1) : "";
+  if (!raw) {
+    try { raw = new URLSearchParams(location.search).get("c") || ""; } catch (e) { raw = ""; }
+  }
+  var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+  var invite = /^[A-Z0-9]{6}$/.test(code);
+
+  if (invite) {
+    document.getElementById("genericSection").classList.add("hidden");
+    document.getElementById("inviteSection").classList.remove("hidden");
+    document.getElementById("inviteCode").textContent = code;
+    document.getElementById("inviteCodeStep").textContent = code;
+    document.getElementById("openInApp").href = "contabraulio://amico/" + code;
+    document.title = "Ti sfida su Conta Braulio · " + code;
+
+    var box = document.querySelector(".code-box");
+    var row = document.createElement("div");
+    row.className = "copy-row";
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "copy-btn";
+    copyBtn.textContent = "Copia codice";
+    copyBtn.addEventListener("click", function () {
+      var done = function () { showToast("Codice copiato: " + code); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, function () { fallbackCopy(code); done(); });
+      } else { fallbackCopy(code); done(); }
+    });
+    row.appendChild(copyBtn);
+    box.appendChild(row);
+  }
+
+  function fallbackCopy(text) {
+    var el = document.createElement("textarea");
+    el.value = text; el.setAttribute("readonly", "");
+    el.style.position = "fixed"; el.style.opacity = "0";
+    document.body.appendChild(el); el.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(el);
+  }
+
+  var toastTimer;
+  function showToast(message) {
+    var t = document.getElementById("toast");
+    t.textContent = message;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+})();
+</script>
+</body>
+</html>
